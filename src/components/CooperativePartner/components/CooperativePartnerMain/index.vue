@@ -26,16 +26,23 @@
   <div class="CooperativePartnerMainMobile" v-else>
     <div class="swiper">
       <div class="swiperWrap">
-        <div class="swiperItem" v-for="i in 5" :key="`row-${i}`">
-          <div class="swiperContent" v-for="j in 5" :key="`col-${i}-${j}`">
-            <img :src="getImageSrc(i, j)" :alt="`合作伙伴${i}-${j}`">
+        <div class="swiperItem" v-for="(columnData, col) in CooperativePartnerMobileData" :key="col">
+          <div class="swiperContent" v-for="(data, row) in columnData" :key="row">
+            <img :src="data" :alt="`合作伙伴${col}-${row}`">
           </div>
         </div>
       </div>
       <div class="swiperWrap">
-        <div class="swiperItem" v-for="i in 5" :key="`row-${i}`">
-          <div class="swiperContent" v-for="j in 5" :key="`col-${i}-${j}`">
-            <img :src="getImageSrc(i, j)" :alt="`合作伙伴${i}-${j}`">
+        <div class="swiperItem" v-for="(columnData, col) in CooperativePartnerMobileData" :key="col">
+          <div class="swiperContent" v-for="(data, row) in columnData" :key="row">
+            <img :src="data" :alt="`合作伙伴${col}-${row}`">
+          </div>
+        </div>
+      </div>
+      <div class="swiperWrap">
+        <div class="swiperItem" v-for="(columnData, col) in CooperativePartnerMobileData" :key="col">
+          <div class="swiperContent" v-for="(data, row) in columnData" :key="row">
+            <img :src="data" :alt="`合作伙伴${col}-${row}`">
           </div>
         </div>
       </div>
@@ -44,8 +51,8 @@
 </template>
 
 <script setup lang="js">
-import { onMounted } from 'vue';
 import { useDeviceStore } from '@/stores/device';
+import { onBeforeMount } from 'vue';
 const CooperativePartnerTitle = [
   [
     "法大大",
@@ -88,9 +95,26 @@ const CooperativePartnerTitle = [
     "日本CODA"
   ]
 ];
+const CooperativePartnerMobileData = []
+
+const InitCooperativePartnerMobileDat = () => {
+  CooperativePartnerMobileData.splice(0, CooperativePartnerMobileData.length)
+  for (let i = 0; i < 5; i++) {
+    const tempArr = []
+    for (let j = 0; j < 5; j++) {
+      tempArr.push(getImageSrc(i, j))
+    }
+    CooperativePartnerMobileData.push(tempArr)
+  }
+}
+// 挂载前初始化数据
+onBeforeMount(() => {
+  InitCooperativePartnerMobileDat()
+})
+
 const getImageSrc = (row, col) => {
   // 计算新网格的线性索引 (0-24)
-  const index = (row - 1) * 5 + (col - 1)
+  const index = row * 5 + col
 
   // 原始数据范围校验
   const originalRow = Math.floor(index / 3) + 1

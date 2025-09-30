@@ -19,11 +19,11 @@ import QualificationCertificateMain from './components/QualificationCertificateM
     width: 100%;
     display: flex;
     justify-content: center;
+    background-color: $bg-primary;
 
     .QualificationCertificate {
         width: $container-width;
         min-width: $container-width;
-        background-color: $bg-primary;
 
     }
 }

@@ -22,7 +22,6 @@ import { useDeviceStore } from '@/stores/device';
     width: 100vw;
     height: 1000px;
     background-color: $bg-primary ;
-    margin-top: 54px;
     display: flex;
     justify-content: center;
     position: relative;
@@ -31,6 +30,7 @@ import { useDeviceStore } from '@/stores/device';
         width: $container-width;
         min-width: $container-width;
         position: relative;
+        margin-top: 54px;
 
     }
 }
