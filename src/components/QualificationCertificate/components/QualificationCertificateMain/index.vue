@@ -2,7 +2,11 @@
   <div class="QualificationCertificateMain">
     <div class="swiper">
       <div class="swiperWrap">
-        <img class="swiperItem" v-for="item in 5" :key="item"
+        <img class="swiperItem" v-for="item in 16" :key="item"
+          :src="`src/assets/images/QualificationCertificate/QualificationCertificate${item}.jpg`" alt="">
+      </div>
+      <div class="swiperWrap">
+        <img class="swiperItem" v-for="item in 16" :key="item"
           :src="`src/assets/images/QualificationCertificate/QualificationCertificate${item}.jpg`" alt="">
       </div>
     </div>
@@ -60,7 +64,7 @@
         }
 
         100% {
-          transform: translateX(-50%);
+          transform: translateX(-100%);
         }
       }
 
