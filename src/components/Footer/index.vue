@@ -33,6 +33,7 @@ import FooterBottom from './components/FooterBottom/index.vue'
 
   .FooterWrap {
     width: $container-width;
+    min-width: $container-width;
   }
 }
 </style>

@@ -6,19 +6,22 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="js">
 import Header from '@/components/Header/index.vue';
 import Footer from '@/components/Footer/index.vue';
+import { useDeviceStore } from './stores/counter';
+import { onMounted, onUnmounted } from 'vue';
+onMounted(() => {
+  window.addEventListener('resize', useDeviceStore().resizeChange, false)
+})
+onUnmounted(() => {
+  window.removeEventListener('resize', useDeviceStore().resizeChange, false)
+})
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 #app {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
-router-view {
-  flex: 1;
+  width: 100vw;
+  height: 100%;
 }
 </style>

@@ -27,28 +27,4 @@ import CooperativePartner from '@/components/CooperativePartner/index.vue'
 
 
 <style scoped lang="scss">
-// 响应式适配
-@media (max-width: 1024px) {
-  .advantage-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .certificate-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-
-  .advantage-list,
-  .certificate-list,
-  .service-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .contact-info {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-</style>
+// 响应式适配</style>

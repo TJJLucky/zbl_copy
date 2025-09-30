@@ -1,5 +1,5 @@
 <template>
-  <header class="header">
+  <div class="header">
     <div class="header-container">
       <!-- Logo区域 -->
       <div class="logo">
@@ -19,7 +19,7 @@
         </div>
       </div>
     </div>
-  </header>
+  </div>
 </template>
 
 <script setup>
