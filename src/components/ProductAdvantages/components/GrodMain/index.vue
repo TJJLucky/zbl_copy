@@ -1,5 +1,5 @@
 <template>
-    <div class="grodMain">
+    <div class="grodMain" v-if="useDeviceStore().isPc()">
         <div class="mainLine">
             <MainBlock :main-block="mainBlockData[0]"></MainBlock>
             <MainBlock :main-block="mainBlockData[1]"></MainBlock>
@@ -9,9 +9,13 @@
             <MainBlock :main-block="mainBlockData[3]"></MainBlock>
         </div>
     </div>
+    <div class="grodMainMobile" v-else>
+        <MainBlock :main-block="item" v-for="(item, index) in mainBlockData" :key="index"></MainBlock>
+    </div>
 </template>
 
 <script setup lang="js">
+import { useDeviceStore } from '@/stores/device';
 import MainBlock from './components/MainBlock/index.vue'
 const mainBlockData = [
     {
@@ -51,5 +55,16 @@ const mainBlockData = [
         display: flex;
         justify-content: space-between;
     }
+}
+
+.grodMainMobile {
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    position: relative;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 1.6rem 0 1.6rem;
 }
 </style>

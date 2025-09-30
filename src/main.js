@@ -8,5 +8,5 @@ import ElementPlus from 'element-plus'
 import './assets/scss/main.scss';
 
 const app = createApp(App);
-
 app.use(createPinia()).use(router).use(ElementPlus).mount('#app')
+

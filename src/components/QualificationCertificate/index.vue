@@ -1,5 +1,5 @@
 <template>
-    <div class="QualificationCertificateWrap">
+    <div class="QualificationCertificateWrap" v-if="useDeviceStore().isPc()">
         <div class="QualificationCertificate">
             <QualificationCertificateTitle></QualificationCertificateTitle>
             <QualificationCertificateMain></QualificationCertificateMain>
@@ -8,6 +8,8 @@
 </template>
 
 <script setup lang="js">
+import { useDeviceStore } from '@/stores/device';
+
 import QualificationCertificateTitle from './components/QualificationCertificateTitle/index.vue'
 import QualificationCertificateMain from './components/QualificationCertificateMain/index.vue'
 </script>
@@ -22,7 +24,7 @@ import QualificationCertificateMain from './components/QualificationCertificateM
         width: $container-width;
         min-width: $container-width;
         background-color: $bg-primary;
-        
+
     }
 }
 </style>

@@ -1,15 +1,20 @@
 <template>
-    <div class="LifecycleServices">
+    <div class="LifecycleServices" v-if="useDeviceStore().isPc()">
         <div class="lifecycle">
             <LifecycleTitle></LifecycleTitle>
             <LifecycleContent></LifecycleContent>
         </div>
+    </div>
+    <div class="LifecycleServicesMobile" v-else>
+        <LifecycleTitle></LifecycleTitle>
+        <LifecycleContent></LifecycleContent>
     </div>
 </template>
 
 <script setup lang="js">
 import LifecycleTitle from './components/LifecycleTitle/index.vue'
 import LifecycleContent from './components/LifecycleContent/index.vue'
+import { useDeviceStore } from '@/stores/device';
 </script>
 
 <style scoped lang="scss">
@@ -28,5 +33,11 @@ import LifecycleContent from './components/LifecycleContent/index.vue'
         position: relative;
 
     }
+}
+
+.LifecycleServicesMobile {
+    text-align: center;
+    padding-bottom: 3.75rem;
+    padding-top: 1.8rem;
 }
 </style>

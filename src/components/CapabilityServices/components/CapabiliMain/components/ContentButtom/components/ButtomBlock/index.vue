@@ -1,14 +1,22 @@
 <template>
-    <div class="ButtomBlock">
+    <div class="ButtomBlock" v-if="useDeviceStore().isPc()">
         <div class="img">
             <img :src="buttomBlock.img">
         </div>
         <div class="title">{{ buttomBlock.title }}</div>
         <div class="content">{{ buttomBlock.content }}</div>
     </div>
+    <div class="ButtomBlockMobile" v-else>
+        <div class="top">
+            <img :src="buttomBlock.img">
+            <div class="title">{{ buttomBlock.title }}</div>
+        </div>
+        <div class="content">{{ buttomBlock.content }}</div>
+    </div>
 </template>
 
 <script setup lang="js">
+import { useDeviceStore } from '@/stores/device';
 const props = defineProps({
     buttomBlock: {
         type: Object,
@@ -81,6 +89,46 @@ const props = defineProps({
         line-height: 18px;
         color: #6f737b;
         font-family: PingFangSC-Regular;
+    }
+}
+
+.ButtomBlockMobile {
+    margin-bottom: 1.3rem;
+    width: 16.5rem;
+    background-color: #2a323b;
+    -webkit-box-shadow: .5rem .5rem .7rem .1rem #1c2229, -.55rem -.5rem .7rem .1rem #2a323b;
+    box-shadow: .5rem .5rem .7rem .1rem #1c2229, -.55rem -.5rem .7rem .1rem #2a323b;
+    border-radius: .4rem;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    padding: 1.5rem 1.4rem;
+
+    .top {
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        font-size: 1.2rem;
+        font-family: PingFang-Medium;
+
+        img {
+            height: 1.6rem;
+            margin-right: .83rem;
+            display: block;
+            vertical-align: middle;
+        }
+    }
+
+    .content {
+        display: table;
+        margin-top: 1.15rem;
+        text-align: left;
+        font-size: 1rem;
+        line-height: 1.4rem;
+        opacity: .4;
+        color: #fff;
     }
 }
 </style>

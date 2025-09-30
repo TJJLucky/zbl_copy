@@ -1,7 +1,6 @@
 <template>
-  <div class="header">
+  <div class="header" v-if="useDeviceStore().isPc()">
     <div class="header-container">
-      <!-- Logo区域 -->
       <div class="logo">
         <a href="/" class="logo-link flex-middle">
           <img src="@/assets/images/zbl-logo.png" alt="中国版权链" class="logo-img">
@@ -20,10 +19,17 @@
       </div>
     </div>
   </div>
+  <div class="headerMobile" v-else>
+    <img src="@/assets/images/zbl-logo-black.png" alt="中国版权链" class="logo">
+    <div class="downloadApp">
+      下载App
+    </div>
+  </div>
 </template>
 
 <script setup>
 import { ref } from 'vue';
+import { useDeviceStore } from '@/stores/device';
 
 // 导航菜单数据
 const navItems = ref([
@@ -173,5 +179,27 @@ const navItems = ref([
 
   // 响应式调整
   @media (max-width: $container-width-xs) {}
+}
+
+.headerMobile {
+  width: 100%;
+  height: 3.8rem;
+
+  font-size: 11.4667px;
+
+  position: fixed;
+  z-index: 99999999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+
+  background-color: #fff;
+  box-sizing: border-box;
+  padding: 0 1.6rem;
+
+  .logo {
+    height: 2.35rem;
+  }
 }
 </style>

@@ -1,5 +1,5 @@
 <template>
-  <div class="CooperativePartnerMain">
+  <div class="CooperativePartnerMain" v-if="useDeviceStore().isPc()">
     <div class="swiper">
       <div class="swiperWrap">
         <div class="swiperItem" v-for="i in 8" :key="i">
@@ -23,9 +23,29 @@
       </div>
     </div>
   </div>
+  <div class="CooperativePartnerMainMobile" v-else>
+    <div class="swiper">
+      <div class="swiperWrap">
+        <div class="swiperItem" v-for="i in 5" :key="`row-${i}`">
+          <div class="swiperContent" v-for="j in 5" :key="`col-${i}-${j}`">
+            <img :src="getImageSrc(i, j)" :alt="`合作伙伴${i}-${j}`">
+          </div>
+        </div>
+      </div>
+      <div class="swiperWrap">
+        <div class="swiperItem" v-for="i in 5" :key="`row-${i}`">
+          <div class="swiperContent" v-for="j in 5" :key="`col-${i}-${j}`">
+            <img :src="getImageSrc(i, j)" :alt="`合作伙伴${i}-${j}`">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script setup lang="js">
+import { onMounted } from 'vue';
+import { useDeviceStore } from '@/stores/device';
 const CooperativePartnerTitle = [
   [
     "法大大",
@@ -68,6 +88,22 @@ const CooperativePartnerTitle = [
     "日本CODA"
   ]
 ];
+const getImageSrc = (row, col) => {
+  // 计算新网格的线性索引 (0-24)
+  const index = (row - 1) * 5 + (col - 1)
+
+  // 原始数据范围校验
+  const originalRow = Math.floor(index / 3) + 1
+  const originalCol = (index % 3) + 1
+
+  // 边界处理：超出原始数据范围时使用第一个元素
+  if (index >= 24 || originalRow > 8 || originalCol > 3) {
+    return '/src/assets/images/CooperativePartner/CooperativePartner11.png'
+  }
+
+  return `/src/assets/images/CooperativePartner/CooperativePartner${originalCol}${originalRow}.png`
+}
+
 </script>
 
 <style scoped lang="scss">
@@ -187,6 +223,88 @@ const CooperativePartnerTitle = [
       }
     }
 
+  }
+}
+
+.CooperativePartnerMainMobile {
+  position: relative;
+  margin-top: 1.9rem;
+
+  .swiper {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+
+    &::before,
+    &::after {
+      content: "";
+      display: block;
+      z-index: 1;
+
+      width: 14.35rem;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+
+    }
+
+    &::before {
+      left: 0;
+      background: -webkit-gradient(linear, right top, left top, color-stop(5%, hsla(0, 0%, 100%, 0)), to(#fff));
+      background: linear-gradient(270deg, hsla(0, 0%, 100%, 0) 5%, #fff);
+    }
+
+    &::after {
+      right: 0;
+      background: -webkit-gradient(linear, left top, right top, color-stop(5%, hsla(0, 0%, 100%, 0)), to(#fff));
+      background: linear-gradient(90deg, hsla(0, 0%, 100%, 0) 5%, #fff);
+    }
+
+    &:hover .swiperWrap {
+      animation-play-state: paused;
+    }
+
+
+    .swiperWrap {
+      display: flex;
+
+      position: relative;
+
+      animation: scroll 10s linear infinite;
+
+      @keyframes scroll {
+        0% {
+          transform: translateX(0);
+        }
+
+        100% {
+          transform: translateX(-100%);
+        }
+      }
+
+      .swiperItem {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-around;
+
+        .swiperContent {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          width: 6.1rem;
+          height: 6.6rem;
+          margin: .48rem .45rem;
+          box-shadow: 0 .15rem 1.45rem .05rem #f0f2f9;
+
+          img {
+            width: 4.5rem;
+            height: 4.5rem;
+          }
+        }
+      }
+    }
   }
 }
 </style>

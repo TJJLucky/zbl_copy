@@ -1,5 +1,5 @@
 <template>
-    <div class="ButtomCont">
+    <div class="ButtomCont" v-if="useDeviceStore().isPc()">
         <div class="certificateImg">
             <img :src="certificate.img" alt="">
         </div>
@@ -11,9 +11,11 @@
             </div>
         </div>
     </div>
+    <img class="ButtomContMobile" :src="certificate.img" alt="" v-else>
 </template>
 
 <script setup lang="js">
+import { useDeviceStore } from '@/stores/device';
 const props = defineProps({
     certificate: {
         type: Object,
@@ -65,5 +67,10 @@ const props = defineProps({
             }
         }
     }
+}
+
+.ButtomContMobile {
+    width: 10.3rem;
+    height: 14.6rem;
 }
 </style>

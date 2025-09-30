@@ -1,10 +1,14 @@
 <template>
-    <div class="CredibilityContent">
+    <div class="CredibilityContent" v-if="useDeviceStore().isPc()">
+        <CredibItem v-for="(item, index) in CredibItemData" ::key="index" :credib-item="item"></CredibItem>
+    </div>
+    <div class="CredibilityContentMobile" v-else>
         <CredibItem v-for="(item, index) in CredibItemData" ::key="index" :credib-item="item"></CredibItem>
     </div>
 </template>
 
 <script setup lang="js">
+import { useDeviceStore } from '@/stores/device';
 import CredibItem from './components/CredibItem/index.vue'
 
 const CredibItemData = [
@@ -53,5 +57,20 @@ const CredibItemData = [
     justify-content: space-between;
     flex-wrap: wrap;
     align-items: center;
+}
+
+.CredibilityContentMobile {
+    width: 34.3rem;
+    margin: 0 auto;
+    margin-top: 2.1rem;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-box-pack: start;
+    -ms-flex-pack: start;
+    justify-content: flex-start;
+    gap: 1rem;
 }
 </style>

@@ -1,5 +1,5 @@
 <template>
-  <div class="FooterTop">
+  <div class="FooterTop" v-if="useDeviceStore().isPc()">
     <div class="left">
       <img src="/src/assets/images/Footer/zbl-logo.png">
       <div class="loginText">登录</div>
@@ -24,9 +24,13 @@
 
     </div>
   </div>
+  <div class="FooterTopMobile" v-else>
+    <img src="/src/assets/images/Footer/zbl-logo.png">
+  </div>
 </template>
 
 <script setup lang="js">
+import { useDeviceStore } from '@/stores/device';
 </script>
 
 <style scoped lang="scss">
@@ -90,5 +94,17 @@
     }
   }
 
+}
+
+.FooterTopMobile {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.22rem;
+  border-bottom: .05rem solid hsla(0, 0%, 100%, .2);
+
+  img {
+    height: 1.65rem;
+
+  }
 }
 </style>

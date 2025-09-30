@@ -8,6 +8,7 @@
   padding: 0;
   box-sizing: border-box;
 }
+
 ::-webkit-scrollbar {
   width: 0;
   height: 0;
@@ -15,7 +16,9 @@
 
 /* 针对Firefox的特殊处理 */
 html {
-  scrollbar-width: none; /* 隐藏滚动条 */
+  scrollbar-width: none;
+  /* 隐藏滚动条 */
+  font-size: 11.4667px;
 }
 
 
@@ -24,7 +27,8 @@ body {
   color: $text-primary;
   background-color: $bg-gray;
   line-height: 1.6;
-  -ms-overflow-style: none; /* IE和Edge */
+  -ms-overflow-style: none;
+  /* IE和Edge */
 }
 
 // 链接样式

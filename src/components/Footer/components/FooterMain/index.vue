@@ -1,5 +1,5 @@
 <template>
-  <div class="FooterMain">
+  <div class="FooterMain" v-if="useDeviceStore().isPc()">
     <div class="main1">
       <div class="title1">联系我们</div>
       <div class="title2" style="font-size: 24px;">010-67368031</div>
@@ -23,9 +23,37 @@
       <img src="/src/assets/images/Footer/gzhQrCode.png" alt="">
     </div>
   </div>
+  <div class="FooterMainMobile" v-else>
+    <div class="left">
+      <div class="title1">联系我们</div>
+      <div class="title2" style="font-size: 1.2rem;margin-top: .75rem;">010-67368031</div>
+      <div class="title2">market@zbl.org.cn</div>
+      <a href="https://xyt.xcc.cn/getpcInfo?sn=1634104859885969408&amp;language=CN&amp;certType=8&amp;url=*.zbl.org.cn"
+        target="_blank" style="position: relative; display: inline-block; height: 38px;">
+        <div style="width: 100%; height: 100%; position: absolute; top: 0px; left: 0px;"></div><embed
+          src="https://program.xinchacha.com/web/1634104859885969408=*.zbl.org.cn.svg" width="103" height="38"
+          type="image/svg+xml" pluginspage="//www.adobe.com/svg/viewer/install/">
+      </a>
+    </div>
+    <div class="right">
+      <div class="item">
+        <div class="title1">中版链小程序</div>
+        <img src="/src/assets/images/Footer/mobileQrCode.png" alt="">
+      </div>
+      <div class="item">
+        <div class="title1">中版链公众号</div>
+        <img src="/src/assets/images/Footer/appQrCode.png" alt="">
+      </div>
+      <div class="item">
+        <div class="title1">移动端下载</div>
+        <img src="/src/assets/images/Footer/gzhQrCode.png" alt="">
+      </div>
+    </div>
+  </div>
 </template>
 
 <script setup lang="js">
+import { useDeviceStore } from '@/stores/device';
 </script>
 
 <style scoped lang="scss">
@@ -101,6 +129,43 @@
 
   .main5 {
     margin-left: 34px;
+  }
+}
+
+.FooterMainMobile {
+  display: flex;
+  justify-content: space-between;
+  font-family: PingFangSC-Semibold;
+
+  .left,
+  .right {
+    .title1 {
+      color: hsla(0, 0%, 100%, .5);
+      font-size: .7rem;
+    }
+
+    .title2 {
+      color: #fff;
+      font-size: 1rem;
+    }
+
+  }
+
+  .left {}
+
+  .right {
+    display: flex;
+
+    .item {
+      margin-left: 1.65rem;
+    }
+
+    img {
+      width: 5rem;
+      height: 5rem;
+      margin: 0 auto;
+      margin-top: .8rem;
+    }
   }
 }
 </style>

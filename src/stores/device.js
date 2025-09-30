@@ -2,10 +2,13 @@ import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
 
 export const useDeviceStore = defineStore('device', () => {
-  const device = ref("mobile")
+  const device = ref("pc")
   const Device = {
     Mobile: "mobile",
     Pc: "pc"
+  }
+  const isPc = () => {
+    return device.value == Device.Pc
   }
   const resizeChange = () => {
     // 用机型之类的条件来判断
@@ -23,5 +26,5 @@ export const useDeviceStore = defineStore('device', () => {
     }
     console.log(device.value)
   }
-  return { device, Device, resizeChange }
+  return { isPc, resizeChange }
 })

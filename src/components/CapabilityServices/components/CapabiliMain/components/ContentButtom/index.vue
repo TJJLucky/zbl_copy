@@ -1,11 +1,15 @@
 <template>
-    <div class="ContentButtom">
+    <div class="ContentButtom" v-if="useDeviceStore().isPc()">
+        <ButtomBlock v-for="(item, index) in buttomBlockData" :buttom-block="item"></ButtomBlock>
+    </div>
+    <div class="ContentButtomMobile" v-else>
         <ButtomBlock v-for="(item, index) in buttomBlockData" :buttom-block="item"></ButtomBlock>
     </div>
 </template>
 
 <script setup lang="js">
 import ButtomBlock from './components/ButtomBlock/index.vue'
+import { useDeviceStore } from '@/stores/device';
 const buttomBlockData = [{
     title: '版权存证认证',
     content: '依权利人申请，对作品权利信息做初步认证，颁发电子版权证书，解决权利人确权难的问题',
@@ -66,5 +70,19 @@ const buttomBlockData = [{
     justify-content: space-between;
     -ms-flex-line-pack: distribute;
     align-content: space-around;
+}
+
+.ContentButtomMobile {
+    width: 34.3rem;
+    margin: 0 auto;
+    margin-top: 1.6rem;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
 }
 </style>

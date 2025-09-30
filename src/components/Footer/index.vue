@@ -1,5 +1,5 @@
 <template>
-  <div class="Footer">
+  <div class="Footer" v-if="useDeviceStore().isPc()">
     <div class="FooterWrap">
       <FooterTop></FooterTop>
       <FooterMain></FooterMain>
@@ -12,12 +12,18 @@
       <FooterBottom></FooterBottom>
     </div>
   </div>
+  <div class="FooterMobile" v-else>
+    <FooterTop></FooterTop>
+    <FooterMain></FooterMain>
+    <FooterBottom></FooterBottom>
+  </div>
 </template>
 
 <script setup lang="js">
 import FooterTop from './components/FooterTop/index.vue'
 import FooterMain from './components/FooterMain/index.vue'
 import FooterBottom from './components/FooterBottom/index.vue'
+import { useDeviceStore } from '@/stores/device';
 </script>
 
 <style scoped lang="scss">
@@ -35,5 +41,13 @@ import FooterBottom from './components/FooterBottom/index.vue'
     width: $container-width;
     min-width: $container-width;
   }
+}
+
+.FooterMobile {
+  width: 100%;
+  background-color: #232933;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  padding: 0 1.6rem;
 }
 </style>

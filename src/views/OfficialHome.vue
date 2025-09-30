@@ -1,5 +1,5 @@
 <template>
-  <div class="home">
+  <div class="OfficialHome">
     <DisplayColumn></DisplayColumn>
     <ProductAdvantages></ProductAdvantages>
     <CapabilityServices></CapabilityServices>
@@ -8,7 +8,6 @@
     <QualificationCertificate></QualificationCertificate>
     <ElementSpace></ElementSpace>
     <CooperativePartner></CooperativePartner>
-
   </div>
 </template>
 
@@ -27,4 +26,7 @@ import CooperativePartner from '@/components/CooperativePartner/index.vue'
 
 
 <style scoped lang="scss">
-// 响应式适配</style>
+.OfficialHome {
+  width: 100vw;
+}
+</style>
