@@ -1,0 +1,83 @@
+// 引入基础变量
+@use "./variables.scss" as *;
+
+// 1. 清除浮动
+.clearfix {
+  &::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+}
+
+// 2. 文本截断（单行）
+.text-ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// 3. 文本截断（多行，默认2行）
+.text-ellipsis-multi {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  &.line-2 {
+    -webkit-line-clamp: 2;
+  }
+  &.line-3 {
+    -webkit-line-clamp: 3;
+  }
+}
+
+// 4. 居中对齐（flex 版）
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// 5. 垂直居中（flex 版）
+.flex-middle {
+  display: flex;
+  align-items: center;
+}
+
+// 6. 水平两端对齐（flex 版）
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// 7. 隐藏滚动条（保留功能）
+.hide-scrollbar {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+// 8. 禁用用户选择
+.user-select-none {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+// 9. 响应式显示/隐藏
+@media (max-width: $container-width-sm) {
+  .hidden-md {
+    display: none !important;
+  }
+}
+@media (max-width: $container-width-xs) {
+  .hidden-sm {
+    display: none !important;
+  }
+  .show-sm {
+    display: block !important;
+  }
+}

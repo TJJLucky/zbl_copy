@@ -1,0 +1,66 @@
+// 1. 基础颜色（新增状态色、功能色）
+$primary-color: #003366; // 主色（深蓝）
+$secondary-color: #0066CC; // 辅助色（中蓝）
+$tertiary-color: #1E88E5; // 强调色（浅蓝）
+$success-color: #00B42A; // 成功色（绿）
+$warning-color: #FF7D00; // 警告色（橙）
+$danger-color: #F53F3F; // 危险色（红）
+$text-primary: #333333; // 主要文本
+$text-secondary: #666666; // 次要文本
+$text-placeholder: #999999; // 占位文本
+$text-light: #FFFFFF; // 浅色文本（用于深色背景）
+$border-color: #E5E7EB; // 边框色
+$border-hover: #D1D5DB; // 边框 hover 色
+$bg-gray: #F9FAFB; // 灰色背景
+$bg-primary: #FFFFFF; // 主要背景（白）
+$bg-secondary: #eaecef; // 次要背景（浅灰）
+$bg-tertiary: #F3F4F6; //  tertiary 背景（中灰）
+$bg-dark: #1e1f25; // 深色背景（用于底部/强调区）
+$bg-dark-secondary: #232933; // 深色背景（用于底部/强调区）
+$shadow-color: rgba(0, 0, 0, 0.08); // 阴影基础色
+
+// 2. 尺寸变量（新增细分间距、圆角）
+$container-width-lg: 1494px; // 容器宽度
+$container-width: 1200px; // 容器宽度
+$container-width-sm: 960px; // 小屏容器宽度
+$container-width-xs: 720px; // 超小屏容器宽度
+$header-height: 68px; // 头部高度
+$header-content-height: 46px;
+$footer-height: 220px; // 底部高度（调整为更合理值）
+$gutter-xs: 4px; // 超小间距
+$gutter-sm: 8px; // 小间距
+$gutter-md: 16px; // 中间距
+$gutter-lg: 24px; // 大间距
+$gutter-xl: 32px; // 超大间距
+$gutter-xxl: 48px; // 特大间距
+$border-radius-xs: 2px; // 超小圆角
+$border-radius-sm: 4px; // 小圆角
+$border-radius-md: 8px; // 中间角
+$border-radius-lg: 12px; // 大圆角
+$border-radius-full: 9999px; // 全圆角（圆形/胶囊）
+
+$card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); // 卡片阴影
+
+// 3. 字体变量（新增行高、字重）
+$font-main: "PingFangSC-Semibold", "Microsoft YaHei", sans-serif; // 主要字体
+$font-mono: "Consolas", "Monaco", monospace; // 等宽字体（用于编号/代码）
+$font-size-xs: 12px; // 超小字体
+$font-size-sm: 14px; // 小字体
+$font-size-md: 16px; // 中字体（默认）
+$font-size-lg: 18px; // 大字体
+$font-size-xl: 24px; // 超大字体
+$font-size-xxl: 32px; // 特大字体
+$line-height-xs: 1.2; // 超小行高
+$line-height-sm: 1.4; // 小行高
+$line-height-md: 1.6; // 中行高（默认）
+$line-height-lg: 1.8; // 大行高
+$font-weight-normal: 400; // 常规字重
+$font-weight-medium: 500; // 中等字重
+$font-weight-semibold: 600; // 半粗字重
+$font-weight-bold: 700; // 粗体字重
+
+// 4. 过渡变量（统一动画时长）
+$transition-fast: 0.2s; // 快速过渡
+$transition-normal: 0.3s; // 正常过渡
+$transition-slow: 0.5s; // 慢速过渡
+$transition-ease: ease; // 过渡曲线

@@ -1,0 +1,39 @@
+// 容器居中
+@mixin container {
+  width: 100%;
+  max-width: $container-width;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+// 卡片样式
+@mixin card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: $card-shadow;
+  padding: 24px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  }
+}
+
+// 标题样式
+@mixin section-title {
+  font-size: $font-size-lg;
+  color: $primary-color;
+  font-weight: 700;
+  margin-bottom: 24px;
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 60px;
+    height: 3px;
+    background: $secondary-color;
+  }
+}
